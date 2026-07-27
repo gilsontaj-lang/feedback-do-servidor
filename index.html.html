@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback POP - Polícia Penal GO</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #f0f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 480px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.10);
+            overflow: hidden;
+            padding: 24px 24px 12px;
+            transition: 0.3s;
+        }
+
+        /* HEADER */
+        .app-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .app-header .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 20px;
+            color: #0b2a4a;
+            margin-bottom: 4px;
+        }
+
+        .app-header .logo i {
+            font-size: 28px;
+            color: #1e4a7a;
+        }
+
+        .app-header .sub {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1e4a7a;
+            letter-spacing: 0.5px;
+        }
+
+        .app-header .sub i {
+            margin-right: 4px;
+        }
+
+        .app-header .divider {
+            height: 2px;
+            background: linear-gradient(90deg, #1e4a7a, #6a9bc7, #1e4a7a);
+            margin: 8px auto 0;
+            width: 70px;
+            border-radius: 4px;
+        }
+
+        /* TÍTULO DA PÁGINA */
+        .page-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .page-sub {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .form-label .optional {
+            font-weight: 400;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* SELECT */
+        .form-select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            font-size: 14px;
+            color: #0f172a;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: #2d6a9f;
+            box-shadow: 0 0 0 3px rgba(45, 106, 159, 0.15);
+            background-color: #ffffff;
+        }
+
+        /* RATING */
+        .rating-container {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .rating-stars {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .rating-stars button {
+            flex: 1;
+            padding: 10px 0;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            background: #f8fafc;
+            font-size: 16px;
+            font-weight: 600;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .rating-stars button i {
+            font-size: 18px;
+            color: #cbd5e1;
+            transition: 0.2s;
+        }
+
+        .rating-stars button:hover {
+            background: #eef2f6;
+            border-color: #b9c7da;
+        }
+
+        .rating-stars button.active {
+            background: #e8f0fe;
+            border-color: #2d6a9f;
+            color: #1e4a7a;
+        }
+
+        .rating-stars button.active i {
+            color: #facc15;
+        }
+
+        .rating-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #64748b;
+            padding: 0 4px;
+        }
+
+        /* TEXTAREA */
+        .form-textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            font-size: 14px;
+            color: #0f172a;
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: #2d6a9f;
+            box-shadow: 0 0 0 3px rgba(45, 106, 159, 0.15);
+            background: #ffffff;
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .char-counter.warning {
+            color: #f59e0b;
+        }
+
+        .char-counter.danger {
+            color: #dc2626;
+        }
+
+        /* UPLOAD */
+        .upload-area {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            background: #fafcff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-area:hover {
+            background: #f1f5f9;
+            border-color: #2d6a9f;
+        }
+
+        .upload-area i {
+            font-size: 24px;
+            color: #2d6a9f;
+            margin-bottom: 4px;
+        }
+
+        .upload-area .upload-text {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .upload-area .upload-sub {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .upload-area .file-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: #0f172a;
+            margin-top: 4px;
+            word-break: break-all;
+        }
+
+        /* MENSAGEM DE INCENTIVO */
+        .incentive-box {
+            background: #f0f7fe;
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0 20px;
+            border-left: 4px solid #2d6a9f;
+        }
+
+        .incentive-box i {
+            font-size: 24px;
+            color: #2d6a9f;
+        }
+
+        .incentive-box .text {
+            font-size: 13px;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .incentive-box .text strong {
+            color: #0b2a4a;
+        }
+
+        /* BOTÃO ENVIAR */
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #0b2a4a, #1e4a7a);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(11, 42, 74, 0.25);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        /* NAVEGAÇÃO INFERIOR */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 14px 0 6px;
+            margin-top: 18px;
+            border-top: 1px solid #eef2f6;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 11px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 4px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            color: #94a3b8;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            color: #1e4a7a;
+        }
+
+        .nav-item:hover i {
+            color: #1e4a7a;
+        }
+
+        .nav-item.active {
+            color: #0b2a4a;
+            font-weight: 600;
+        }
+
+        .nav-item.active i {
+            color: #0b2a4a;
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0b2a4a;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: 0.4s ease;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast i {
+            font-size: 18px;
+            color: #4ade80;
+        }
+
+        /* Responsividade */
+        @media (max-width: 420px) {
+            .app-container {
+                padding: 16px 16px 8px;
+                border-radius: 24px;
+            }
+
+            .rating-stars button {
+                font-size: 13px;
+                padding: 8px 0;
+            }
+
+            .rating-stars button i {
+                font-size: 16px;
+            }
+
+            .app-header .logo {
+                font-size: 18px;
+            }
+        }
+
+        /* Esconder input file */
+        #fileInput {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Feedback enviado com sucesso!</span>
+    </div>
+
+    <!-- APP -->
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <div class="app-header">
+            <div class="logo">
+                <i class="fas fa-shield-halved"></i>
+                DGPP-GO
+            </div>
+            <div class="sub">
+                <i class="fas fa-gavel"></i> DIRETORIA-GERAL DE POLÍCIA PENAL · ESTADO DE GOIÁS
+            </div>
+            <div class="divider"></div>
+        </div>
+
+        <!-- TÍTULO -->
+        <div class="page-title">
+            <i class="fas fa-pen-to-square" style="color:#1e4a7a; margin-right:6px;"></i> Registrar Feedback
+        </div>
+        <div class="page-sub">
+            <i class="fas fa-arrow-right" style="color:#94a3b8; font-size:12px;"></i> Sua experiência ajuda a aprimorar nossos procedimentos.
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <form id="feedbackForm">
+
+            <!-- SELECT POP -->
+            <div class="form-group">
+                <label class="form-label" for="popSelect">
+                    <i class="fas fa-list-ul" style="color:#1e4a7a; margin-right:4px;"></i> Selecione o POP
+                </label>
+                <select class="form-select" id="popSelect">
+                    <option value="POP A1.LP1.T2 - Escoltas e Movimentação" selected>
+                        POP A1.LP1.T2 - Escoltas e Movimentação
+                    </option>
+                    <option value="POP B2.SG3.T5 - Revistas e Buscas">POP B2.SG3.T5 - Revistas e Buscas</option>
+                    <option value="POP C4.OP7.T1 - Monitoramento Eletrônico">POP C4.OP7.T1 - Monitoramento Eletrônico</option>
+                    <option value="POP D5.AD9.T3 - Gestão de Custódia">POP D5.AD9.T3 - Gestão de Custódia</option>
+                    <option value="POP E6.LP2.T8 - Escolta de Presos">POP E6.LP2.T8 - Escolta de Presos</option>
+                </select>
+            </div>
+
+            <!-- RATING -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-star" style="color:#facc15; margin-right:4px;"></i> Nível de Aplicabilidade na Prática
+                </label>
+                <div class="rating-container">
+                    <div class="rating-stars" id="ratingStars">
+                        <button type="button" data-value="1">
+                            <i class="fas fa-star"></i> 1
+                        </button>
+                        <button type="button" data-value="2">
+                            <i class="fas fa-star"></i> 2
+                        </button>
+                        <button type="button" data-value="3" class="active">
+                            <i class="fas fa-star"></i> 3
+                        </button>
+                        <button type="button" data-value="4">
+                            <i class="fas fa-star"></i> 4
+                        </button>
+                        <button type="button" data-value="5">
+                            <i class="fas fa-star"></i> 5
+                        </button>
+                    </div>
+                    <div class="rating-labels">
+                        <span>Muito difícil</span>
+                        <span>Muito aplicável</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TEXTAREA -->
+            <div class="form-group">
+                <label class="form-label" for="feedbackText">
+                    <i class="fas fa-comment" style="color:#1e4a7a; margin-right:4px;"></i> Descreva a Ocorrência ou Sugestão de Melhoria
+                    <span class="optional">(Máx. 500 caracteres)</span>
+                </label>
+                <textarea class="form-textarea" id="feedbackText" maxlength="500" placeholder="Ex: O item 4.2 prevê uso de X, mas a viatura 304 só possui Y. Sugiro alteração para incluir Y como alternativa.">O item 4.2 prevê uso de X, mas a viatura 304 só possui Y. Sugiro alteração para incluir Y como alternativa.</textarea>
+                <div class="char-counter" id="charCounter">0 / 500</div>
+            </div>
+
+            <!-- UPLOAD -->
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="fas fa-paperclip" style="color:#1e4a7a; margin-right:4px;"></i> Anexos <span class="optional">(opcional)</span>
+                </label>
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <div class="upload-text">Adicionar arquivo</div>
+                    <div class="upload-sub">Imagens, documentos ou evidências</div>
+                    <div class="file-name" id="fileName"></div>
+                </div>
+                <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx">
+            </div>
+
+            <!-- INCENTIVO -->
+            <div class="incentive-box">
+                <i class="fas fa-hand-holding-heart"></i>
+                <div class="text">
+                    <strong>Sua participação faz a diferença!</strong><br>
+                    Seu feedback será analisado pela equipe técnica e poderá contribuir para a atualização dos POPs.
+                </div>
+            </div>
+
+            <!-- BOTÃO ENVIAR -->
+            <button type="submit" class="btn-submit">
+                <i class="fas fa-paper-plane"></i> ENVIAR COLABORAÇÃO
+            </button>
+        </form>
+
+        <!-- NAVEGAÇÃO INFERIOR -->
+        <div class="bottom-nav">
+            <a href="#" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Início</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-list-check"></i>
+                <span>Meus Feedbacks</span>
+            </a>
+            <a href="#" class="nav-item active">
+                <i class="fas fa-pen-to-square"></i>
+                <span>Novo Feedback</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-book"></i>
+                <span>POP's</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Perfil</span>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // === RATING ===
+            const ratingButtons = document.querySelectorAll('.rating-stars button');
+            ratingButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    ratingButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // === CONTADOR DE CARACTERES ===
+            const textarea = document.getElementById('feedbackText');
+            const counter = document.getElementById('charCounter');
+
+            function updateCounter() {
+                const len = textarea.value.length;
+                counter.textContent = `${len} / 500`;
+                counter.classList.remove('warning', 'danger');
+                if (len > 450) counter.classList.add('danger');
+                else if (len > 400) counter.classList.add('warning');
+            }
+
+            textarea.addEventListener('input', updateCounter);
+            updateCounter(); // inicializa
+
+            // === UPLOAD ===
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const fileName = document.getElementById('fileName');
+
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    fileName.textContent = `📎 ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+                    fileName.style.color = '#0f172a';
+                } else {
+                    fileName.textContent = '';
+                }
+            });
+
+            // === DRAG & DROP (bônus) ===
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.borderColor = '#2d6a9f';
+                this.style.background = '#e8f0fe';
+            });
+
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.style.borderColor = '#cbd5e1';
+                this.style.background = '#fafcff';
+            });
+
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.borderColor = '#cbd5e1';
+                this.style.background = '#fafcff';
+                if (e.dataTransfer.files.length > 0) {
+                    fileInput.files = e.dataTransfer.files;
+                    const file = e.dataTransfer.files[0];
+                    fileName.textContent = `📎 ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+                }
+            });
+
+            // === TOAST ===
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            function showToast(msg) {
+                toastMessage.textContent = msg || 'Feedback enviado com sucesso!';
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3500);
+            }
+
+            // === SUBMIT ===
+            const form = document.getElementById('feedbackForm');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validação simples
+                const pop = document.getElementById('popSelect').value;
+                const text = textarea.value.trim();
+
+                if (text.length === 0) {
+                    showToast('Por favor, descreva sua ocorrência ou sugestão.');
+                    textarea.focus();
+                    return;
+                }
+
+                if (text.length < 10) {
+                    showToast('Por favor, forneça mais detalhes (mínimo 10 caracteres).');
+                    textarea.focus();
+                    return;
+                }
+
+                // Simula envio
+                const btn = form.querySelector('.btn-submit');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-check-circle"></i> Enviado!';
+                    btn.style.background = 'linear-gradient(135deg, #16a34a, #15803d)';
+
+                    showToast(`Feedback para "${pop}" enviado com sucesso!`);
+
+                    // Reseta após 2s (opcional)
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.background = '';
+                        btn.disabled = false;
+                        // Não resetamos os campos para o usuário ver o que enviou
+                    }, 2000);
+
+                }, 1200);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
